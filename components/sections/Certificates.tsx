@@ -26,7 +26,7 @@ export default function Certificates() {
         </h2>
 
         <motion.div
-          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-15% 0px" }}
@@ -45,7 +45,7 @@ export default function Certificates() {
             >
               <button
                 onClick={() => setSelected(c.id)}
-                className="group flex h-full w-full flex-col border border-white/8 bg-ink p-4 text-left transition-all duration-500 hover:-translate-y-1 hover:border-acid/40 hover:shadow-[0_0_32px_-10px_rgba(198,255,0,0.2)]"
+                className="group flex h-full w-full flex-col border border-white/8 bg-ink p-4 text-left transition-all duration-500 hover:-translate-y-1 hover:border-acid/40 hover:shadow-[0_0_32px_-10px_rgba(198,255,0,0.2)] sm:p-5"
               >
                 <span className="relative block aspect-[4/3] overflow-hidden">
                   <img

@@ -32,8 +32,8 @@ export default function Closing() {
           transition={{ duration: 1.4, delay: 0.6, ease: EASE }}
           className="mx-auto mt-12 max-w-md text-sm font-light leading-relaxed text-silver"
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua.
+          Every project starts with a question. I build, test, and refine ideas
+          into practical solutions that create lasting impact.
         </motion.p>
 
         <motion.div

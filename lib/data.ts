@@ -159,7 +159,7 @@ export const certificates: Certificate[] = [
     description:
       'Participated in the 9th Cairo Water Week, held from 25–29 October 2026, under the patronage of President Abdel Fattah El-Sisi. Contributed to sessions and discussions addressing water sustainability, peace, and shared prosperity under the theme "Water as a Catalyst for Peace, Shared Prosperity, and a Sustainable Planet."',
     image: "images/certificates/certificate11/1.jpg",
-    badge: "Environmental Sustainability & International Conferences",
+    badge: "Water Treatment",
   },
 ];
 
