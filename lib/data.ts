@@ -133,6 +133,34 @@ export const certificates: Certificate[] = [
     image: "images/certificates/certificate8/1.jpg",
     badge: "Robotics",
   },
+  {
+    id: 9,
+    title: "2026 Aspire Leaders Program – Certificate of Completion",
+    issuer: "Aspire Institute | Issued July 2026",
+    description:
+      "Successfully completed all modules of the 2026 Aspire Leaders Program at Aspire Institute, completing 40 hours of coursework focused on leadership development, self-confidence, critical thinking, communication skills, and creating positive social impact within a global community.",
+    image: "images/certificates/certificate9/1.jpg",
+    badge: "Leadership & Personal Development",
+  },
+  {
+    id: 10,
+    title: "Lumiere Research Scholar Program – 2025 Summer Cohort",
+    issuer: "Lumiere Education | Issued August 29, 2025",
+    description:
+      "Successfully completed the Lumiere Research Scholar Program as part of the 2025 Summer Cohort, an academic research enrichment program organized by Lumiere Education.",
+    image: "images/certificates/certificate10/1.jpg",
+    badge: "Research & Academic Enrichment",
+  },
+  {
+    id: 11,
+    title: "9th Cairo Water Week 2026 – Certificate of Participation",
+    issuer:
+      "Ministry of Water Resources and Irrigation, Egypt | Issued October 2026",
+    description:
+      'Participated in the 9th Cairo Water Week, held from 25–29 October 2026, under the patronage of President Abdel Fattah El-Sisi. Contributed to sessions and discussions addressing water sustainability, peace, and shared prosperity under the theme "Water as a Catalyst for Peace, Shared Prosperity, and a Sustainable Planet."',
+    image: "images/certificates/certificate11/1.jpg",
+    badge: "Environmental Sustainability & International Conferences",
+  },
 ];
 
 export const projects: Project[] = [
@@ -195,6 +223,19 @@ export const projects: Project[] = [
       "A Vertical-lift Warren Truss bridge designed as a cost-effective infrastructure solution for Egypt.",
     pdf: "images/projects/project6/poster.pdf",
   },
+  {
+    id: 7,
+    title:
+      "SafeVision – AI-Powered Smart Helmet for Motor-Function Monitoring & Fall Detection",
+    poster: "images/projects/project7/1.jpg",
+    additionalPhotos: [
+      "images/projects/project7/2.jpg",
+      "images/projects/project7/3.jpg",
+    ],
+    description:
+      "Developed an affordable Edge-AI wearable system that monitors motor functions, detects falls, and provides real-time alerts using sensor technology and machine learning. Achieved 92.29% classification accuracy and 95.25% fall-detection recall.",
+    pdf: "images/projects/project7/poster.pdf",
+  },
 ];
 
 export const achievements: Achievement[] = [
@@ -234,6 +275,16 @@ export const achievements: Achievement[] = [
       "images/achievements/achievements4/2.jpg",
       "images/achievements/achievements4/3.jpg",
       "images/achievements/achievements4/4.jpg",
+    ],
+  },
+  {
+    title: "2nd Place – Young Water Inventors",
+    desc: "Achieved 2nd place globally for outstanding performance and contribution to advancing water sustainability and innovative solutions in Cairo Water Week.",
+    photos: [
+      "images/achievements/achievements5/1.jpg",
+      "images/achievements/achievements5/2.jpg",
+      "images/achievements/achievements5/3.jpg",
+      "images/achievements/achievements5/4.jpg",
     ],
   },
 ];
@@ -342,8 +393,8 @@ export const sports: Sport[] = [
 
 export const stats = [
   { value: 7, label: "YEARS" },
-  { value: 6, label: "PROJECTS" },
-  { value: 8, label: "CERTIFICATES" },
+  { value: 7, label: "PROJECTS" },
+  { value: 11, label: "CERTIFICATES" },
   { value: 37, label: "HOURS" },
 ];
 
