@@ -71,7 +71,7 @@ export default function Volunteer() {
                 <dt className="w-16 shrink-0 uppercase tracking-[0.25em] text-bone/50">
                   Hours
                 </dt>
-                <dd>{v.hours} hours logged</dd>
+                  <dd>{v.hours} logged</dd>
               </div>
             </dl>
 

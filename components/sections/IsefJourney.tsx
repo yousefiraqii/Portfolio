@@ -22,7 +22,7 @@ export default function IsefJourney() {
   const railScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="isef" className="relative py-[20vh]">
+    <section id="isef" className="relative scroll-mt-24 py-[20vh]">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-40 top-20 h-[40rem] w-[40rem] rounded-full bg-acid/[0.03] blur-[100px]" />
       </div>
@@ -33,6 +33,11 @@ export default function IsefJourney() {
         <h2 className="mt-10 font-display text-[clamp(2.2rem,5vw,4rem)] font-[500] leading-[1.05] tracking-tight text-bone">
           SEVEN YEARS, <span className="text-acid">ONE QUESTION.</span>
         </h2>
+
+        <p className="mt-5 max-w-2xl text-sm font-light leading-relaxed text-silver">
+          The documented milestones below run from 2020 through 2026. This
+          timeline includes only years with a recorded project or fair result.
+        </p>
 
         <div ref={listRef} className="relative mt-20">
           {/* static rail */}

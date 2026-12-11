@@ -20,9 +20,32 @@ const grotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Yousef Al Iraqi — Student Innovator",
+  metadataBase: new URL("https://yousefaliraqi.vercel.app"),
+  title: "Yousef Al Iraqi | Research, Engineering & Innovation Portfolio",
   description:
-    "Student innovator. Seven years of ISEF, published research, a patent-pending wastewater treatment, and science done after dark.",
+    "Explore Yousef Al Iraqi's academic journey, scientific research, engineering projects, achievements, publications, and experience at Ismailia STEM High School.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Yousef Al Iraqi | Research, Engineering & Innovation Portfolio",
+    description:
+      "Explore Yousef Al Iraqi's academic journey, scientific research, engineering projects, achievements, publications, and experience at Ismailia STEM High School.",
+    url: "https://yousefaliraqi.vercel.app/",
+    siteName: "Yousef Al Iraqi — Academic Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Yousef Al Iraqi | Research, Engineering & Innovation Portfolio",
+    description:
+      "Scientific research, engineering projects, achievements, publications, and the academic journey of an Ismailia STEM High School student.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

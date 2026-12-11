@@ -52,7 +52,7 @@ export default function Certificates() {
                     src={c.image}
                     alt={c.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                    className="h-full w-full bg-ash object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 </span>
@@ -80,8 +80,10 @@ export default function Certificates() {
               {cert.title}
             </h3>
 
-            <div
-              className="group relative mt-6 cursor-zoom-in overflow-hidden border border-white/5 bg-ash"
+            <button
+              type="button"
+              aria-label={`Enlarge certificate image: ${cert.title}`}
+              className="group relative mt-6 block w-full cursor-zoom-in overflow-hidden border border-white/5 bg-ash"
               onClick={() => setLightbox(cert.image)}
             >
               <img
@@ -96,7 +98,7 @@ export default function Certificates() {
                   Zoom
                 </span>
               </span>
-            </div>
+            </button>
 
             <div className="mt-6 border border-white/5 bg-ash p-5">
               <p className="text-sm font-light leading-[1.85] text-bone/90">

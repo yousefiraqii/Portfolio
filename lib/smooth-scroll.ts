@@ -13,9 +13,17 @@ export function getLenis() {
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
+  const headerHeight = document
+    .querySelector("header")
+    ?.getBoundingClientRect().height ?? 88;
+  const offset = -(headerHeight + 12);
   if (lenis) {
-    lenis.scrollTo(el, { offset: -88, duration: 1.6 });
+    lenis.scrollTo(el, { offset, duration: 1.6 });
   } else {
-    el.scrollIntoView({ behavior: "smooth" });
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const top = window.scrollY + el.getBoundingClientRect().top + offset;
+    window.scrollTo({ top, behavior: reduceMotion ? "instant" : "smooth" });
   }
 }

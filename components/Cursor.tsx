@@ -25,6 +25,7 @@ export default function Cursor() {
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.documentElement.dataset.customCursor = "true";
     setEnabled(true);
 
     const move = (e: PointerEvent) => {
@@ -43,6 +44,7 @@ export default function Cursor() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", press);
       window.removeEventListener("pointerup", release);
+      delete document.documentElement.dataset.customCursor;
     };
   }, [x, y]);
 

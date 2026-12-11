@@ -6,7 +6,7 @@ import { socials } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/5 px-6 py-10">
+    <footer id="contact" className="relative scroll-mt-24 border-t border-white/5 px-6 py-10">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}

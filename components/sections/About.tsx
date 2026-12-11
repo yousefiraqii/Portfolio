@@ -9,11 +9,11 @@ import Lightbox from "@/components/ui/Lightbox";
 import { Reveal } from "@/components/motion/Transitions";
 
 const BIO = [
-  "I'm an Ismailia STEM High School student trying to *saving the world, one water molecule at a time*. Growing up in a rural village in Dakahlia, I couldn't ignore the water crisis even if I tried, and trust me, I tried.",
-  "My journey has earned national recognition: a *patent-pending wastewater treatment system* (Egyptian Patent Office, No. 1784/2023), 1st Place at the Cairo International Exhibition for Innovation (2023), and most recently 2nd Place at Tech Innovation '26 and *Finalist at ESEF 2026*.",
-  "I've competed in *ISEF-affiliated fairs* for six years straight, failing, learning, and coming back stronger each time. My research on the AquaPure filtration system was published in IJSRP (Vol. 16, Issue 06, 2026), demonstrating *97%+ purification efficiency* using locally sourced materials.",
-  "When I'm not innovating, you'll find me on the paddle court, at the gym, or building websites for fun. I enjoy turning designs into something real, probably because I've spent too much time turning dirty water into clean water — and apparently, I have a thing for *transformations*.",
-  "My long-term goal? *Scale sustainable solutions* for communities in Egypt and beyond. I'm always open to connecting with fellow researchers, innovators, and developers.",
+  "I'm a student at Ismailia STEM High School with interests in *scientific research, engineering, and sustainable innovation*. Growing up in a rural village in Dakahlia, Egypt, made water access and quality tangible challenges and sparked my interest in practical, affordable environmental solutions.",
+  "I began presenting science-fair projects in 2020, starting with natural coagulation using moringa seeds. Later work explored carbon-emission treatment and AquaPure, extending that interest through research, engineering, and experimentation. Each project has taught me to test ideas carefully, learn from unsuccessful approaches, and improve the next design.",
+  "With my teammates, I developed AquaPure, a multi-stage filtration system using locally sourced materials. The published study reports *97%+ purification efficiency*; separate canal-water tests recorded *99% bacterial removal*. These are different measures, and neither result alone establishes that water is safe to drink.",
+  "I have also contributed to a wastewater-treatment system identified as patent-pending in an Egyptian Patent Office application (No. 1784/2023). Outside research, I train in sports, volunteer, and build websites.",
+  "I hope to pursue higher education in science and engineering, deepen my research skills, and develop practical solutions to environmental challenges in Egypt and beyond.",
 ];
 
 /**
@@ -34,7 +34,7 @@ export default function About() {
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.12, 1.0]);
 
   return (
-    <section id="about" ref={ref} className="relative overflow-hidden py-[18vh]">
+      <section id="about" ref={ref} className="relative scroll-mt-24 overflow-hidden py-[18vh]">
       <div className="pointer-events-none absolute left-0 top-0 h-[40vh] w-[40vw] bg-[radial-gradient(circle_at_center,rgba(198,255,0,0.04),transparent_70%)] blur-2xl" />
 
       <div className="mx-auto grid max-w-6xl items-start gap-14 px-6 md:grid-cols-2 md:gap-10 lg:gap-20">
@@ -49,7 +49,7 @@ export default function About() {
           <motion.div style={{ scale: imgScale }} className="absolute inset-0">
             <img
               src="images/about/profile.jpg"
-              alt="Profile"
+              alt="Yousef Al Iraqi, student at Ismailia STEM High School"
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-[50%_18%] [filter:grayscale(0.9)_contrast(1.05)_brightness(0.85)]"
@@ -99,13 +99,13 @@ export default function About() {
         <div className="md:pl-4">
           <Kicker index="02" label="About" />
 
-          <h3 className="mt-8 font-display text-[clamp(2rem,4.5vw,3.6rem)] font-[500] leading-[1.05] tracking-tight text-bone">
+          <h2 className="mt-8 font-display text-[clamp(2rem,4.5vw,3.6rem)] font-[500] leading-[1.05] tracking-tight text-bone">
             <Words
               text={"ONE WATER\nMOLECULE AT A *TIME.*"}
               stagger={0.06}
               delay={0.1}
             />
-          </h3>
+          </h2>
 
           <Body
             text={BIO.join("\n\n")}

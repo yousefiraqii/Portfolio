@@ -39,11 +39,11 @@ export default function Projects() {
                 hidden: { opacity: 0, y: 34 },
                 show: { opacity: 1, y: 0, transition: { duration: 1.2, ease: EASE } },
               }}
-              className="group relative flex flex-col overflow-hidden border border-white/8 bg-ink transition-all duration-500 hover:-translate-y-1 hover:border-acid/40 hover:shadow-[0_0_36px_-10px_rgba(198,255,0,0.18)]"
+              className="group relative flex h-full flex-col overflow-hidden border border-white/8 bg-ink transition-all duration-500 hover:-translate-y-1 hover:border-acid/40 hover:shadow-[0_0_36px_-10px_rgba(198,255,0,0.18)]"
             >
               <button
                 onClick={() => setSelected(p.id)}
-                className="relative block aspect-[4/3] overflow-hidden text-left"
+                className="relative block aspect-[4/3] w-full overflow-hidden text-left"
                 aria-label={`View ${p.title}`}
               >
                 <img
@@ -62,6 +62,11 @@ export default function Projects() {
                 <h3 className="font-display text-xl leading-snug tracking-wide text-bone">
                   {p.title}
                 </h3>
+                {p.category && (
+                  <span className="mt-3 w-fit border border-acid/30 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-acid">
+                    {p.category}
+                  </span>
+                )}
                 <p className="mt-3 line-clamp-3 text-xs font-light leading-relaxed text-silver">
                   {p.description}
                 </p>
@@ -85,9 +90,16 @@ export default function Projects() {
             <h3 className="font-display text-2xl tracking-wide text-bone md:text-3xl">
               {proj.title}
             </h3>
+            {proj.category && (
+              <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-acid">
+                {proj.category}
+              </p>
+            )}
 
-            <div
-              className="group relative mt-6 aspect-[16/10] max-h-[60vh] cursor-zoom-in overflow-hidden border border-white/5 bg-ash"
+            <button
+              type="button"
+              aria-label={`Enlarge poster for ${proj.title}`}
+              className="group relative mt-6 block aspect-[16/10] max-h-[60vh] w-full cursor-zoom-in overflow-hidden border border-white/5 bg-ash"
               onClick={() => setLightbox(proj.poster)}
             >
               <img
@@ -102,7 +114,7 @@ export default function Projects() {
                   Zoom
                 </span>
               </span>
-            </div>
+            </button>
 
             {proj.additionalPhotos.length > 0 && (
               <div className="mt-6">
@@ -110,12 +122,12 @@ export default function Projects() {
                   Additional Photos
                 </h4>
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  {proj.additionalPhotos.map((ph) => (
+                  {proj.additionalPhotos.map((ph, photoIndex) => (
                     <button
                       key={ph}
                       onClick={() => setLightbox(ph)}
                       className="group relative aspect-[4/3] cursor-zoom-in overflow-hidden border border-white/5"
-                      aria-label="Enlarge photo"
+                      aria-label={`Enlarge additional project photo ${photoIndex + 1}`}
                     >
                       <img
                         src={ph}

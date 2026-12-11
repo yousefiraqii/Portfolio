@@ -15,7 +15,7 @@ export default function Research() {
   return (
     <section id="research" className="relative py-[20vh]">
       <div className="mx-auto max-w-6xl px-6">
-        <Kicker index="09" label="Peer-Reviewed" />
+        <Kicker index="09" label="Published Research" />
 
         <h2 className="mt-10 font-display text-[clamp(2.2rem,5vw,4rem)] font-[500] leading-[1.02] tracking-tight text-bone">
           RESEARCH <span className="text-acid">PUBLISHED.</span>

@@ -4,12 +4,13 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EASE } from "@/lib/motion";
 import { useIsTouch } from "@/lib/use-is-touch";
+import { scrollToId } from "@/lib/smooth-scroll";
 
 const PHOTO_SRC = "images/about/1.jpg";
 const NAME_LINES = ["YOUSEF", "AL *IRAQI*"];
 const TAGS = ["STEM", "RESEARCH", "ISEF", "INNOVATION", "WATER"];
 const TAGLINE =
-  "Student Innovator — Patent-Pending Wastewater Treatment — ESEF 2026 Finalist";
+  "Ismailia STEM High School · Scientific Research & Engineering · Egypt";
 
 /**
  * Full-bleed photo hero.
@@ -220,6 +221,26 @@ export default function Hero() {
         >
           {TAGLINE}
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: tagsDelay + 0.8, duration: 0.8, ease: EASE }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-3"
+        >
+          <button
+            onClick={() => scrollToId("projects")}
+            className="min-h-11 border border-acid bg-acid px-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black transition-colors hover:bg-acid-bright"
+          >
+            Explore My Work
+          </button>
+          <button
+            onClick={() => scrollToId("contact")}
+            className="min-h-11 border border-white/25 px-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-bone transition-colors hover:border-acid hover:text-acid"
+          >
+            Contact
+          </button>
+        </motion.div>
       </div>
 
       {/* scroll hint */}

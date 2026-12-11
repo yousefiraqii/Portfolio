@@ -26,15 +26,19 @@ body {
   overflow-x: hidden;
 }
 
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 ::selection {
   background: var(--color-acid);
   color: #000;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body,
-  a,
-  button {
+  [data-custom-cursor="true"] body,
+  [data-custom-cursor="true"] a,
+  [data-custom-cursor="true"] button {
     cursor: none;
   }
 }

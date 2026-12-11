@@ -32,8 +32,10 @@ export default function Closing() {
           transition={{ duration: 1.4, delay: 0.6, ease: EASE }}
           className="mx-auto mt-12 max-w-md text-sm font-light leading-relaxed text-silver"
         >
-          Every project starts with a question. I build, test, and refine ideas
-          into practical solutions that create lasting impact.
+          I keep returning to the same questions: how can research become a
+          practical solution, and how can that solution serve a community? I
+          hope to pursue them through further study, careful experimentation,
+          and collaboration.
         </motion.p>
 
         <motion.div

@@ -33,11 +33,12 @@ function Counter({ value }: { value: number }) {
 
 export default function Stats() {
   return (
-    <section id="stats" className="relative py-[18vh]">
+    <section id="stats" aria-labelledby="stats-title" className="relative py-[18vh]">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex justify-center">
           <Kicker index="01" label="By The Numbers" />
         </div>
+        <h2 id="stats-title" className="sr-only">Portfolio highlights</h2>
 
         <div className="mt-16 grid grid-cols-2 gap-y-16 md:grid-cols-4">
           {stats.map((s, i) => (

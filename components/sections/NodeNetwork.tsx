@@ -38,6 +38,7 @@ export default function NodeNetwork() {
     let nodes: Node[] = [];
     let mx = -9999;
     let my = -9999;
+    let inView = false;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -140,7 +141,28 @@ export default function NodeNetwork() {
         ctx.shadowBlur = 0;
       }
 
-      if (!reduceMotion) raf = requestAnimationFrame(draw);
+    };
+
+    const animate = () => {
+      if (!inView || document.visibilityState !== "visible") {
+        raf = 0;
+        return;
+      }
+      draw();
+      raf = requestAnimationFrame(animate);
+    };
+
+    const updateAnimation = () => {
+      if (reduceMotion) {
+        draw();
+        return;
+      }
+      if (inView && document.visibilityState === "visible" && raf === 0) {
+        raf = requestAnimationFrame(animate);
+      } else if ((!inView || document.visibilityState !== "visible") && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
     const ro = new ResizeObserver(() => {
@@ -149,12 +171,20 @@ export default function NodeNetwork() {
     });
     ro.observe(canvas);
 
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateAnimation();
+    });
+    io.observe(canvas);
+    document.addEventListener("visibilitychange", updateAnimation);
+
     if (reduceMotion) draw();
-    else raf = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", updateAnimation);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };
@@ -165,8 +195,7 @@ export default function NodeNetwork() {
       <canvas
         ref={ref}
         className="block h-[520px] w-full"
-        aria-label="Animated network of connected nodes"
-        role="img"
+        aria-hidden="true"
       />
     </div>
   );

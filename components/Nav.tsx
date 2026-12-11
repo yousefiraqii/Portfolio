@@ -18,12 +18,30 @@ const LINKS = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = LINKS.map((link) => document.getElementById(link.id)).filter(
+      (section): section is HTMLElement => section !== null
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-18% 0px -68% 0px", threshold: [0, 0.15, 0.35, 0.6] }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -37,7 +55,7 @@ export default function Nav() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-6 py-4 md:px-10 lg:flex-row lg:items-center">
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-6 py-4 md:px-10 xl:flex-row xl:items-center">
         {/* top row: logo + contact on mobile */}
         <div className="flex items-center justify-between">
           <button
@@ -50,19 +68,20 @@ export default function Nav() {
           </button>
 
           <button
-            onClick={() => scrollToId("epilogue")}
-            className="rounded-full border border-acid/40 px-5 py-2 text-[9px] font-semibold uppercase tracking-[0.35em] text-acid transition-all duration-500 hover:border-acid hover:bg-acid hover:text-black hover:shadow-[0_0_24px_rgba(198,255,0,0.3)] lg:hidden"
+            onClick={() => scrollToId("contact")}
+            className="rounded-full border border-acid/40 px-5 py-2 text-[9px] font-semibold uppercase tracking-[0.35em] text-acid transition-all duration-500 hover:border-acid hover:bg-acid hover:text-black hover:shadow-[0_0_24px_rgba(198,255,0,0.3)] xl:hidden"
           >
             Contact
           </button>
         </div>
 
         {/* shortcuts — horizontal scroll bar on phones, static on desktop */}
-        <ul className="flex items-center gap-5 overflow-x-auto lg:flex-1 lg:justify-center lg:overflow-visible xl:gap-7 [&::-webkit-scrollbar]:hidden">
+        <ul className="flex items-center gap-5 overflow-x-auto xl:flex-1 xl:justify-center xl:overflow-visible xl:gap-7 [&::-webkit-scrollbar]:hidden">
           {LINKS.map((l) => (
             <li key={l.id} className="shrink-0">
               <button
                 onClick={() => scrollToId(l.id)}
+                aria-current={activeSection === l.id ? "location" : undefined}
                 className="group relative text-[10px] font-medium uppercase tracking-[0.35em] text-silver transition-colors duration-500 hover:text-acid"
               >
                 {l.label}
@@ -74,8 +93,8 @@ export default function Nav() {
 
         {/* contact — desktop only */}
         <button
-          onClick={() => scrollToId("epilogue")}
-          className="hidden rounded-full border border-acid/40 px-5 py-2 text-[9px] font-semibold uppercase tracking-[0.35em] text-acid transition-all duration-500 hover:border-acid hover:bg-acid hover:text-black hover:shadow-[0_0_24px_rgba(198,255,0,0.3)] lg:block"
+          onClick={() => scrollToId("contact")}
+          className="hidden rounded-full border border-acid/40 px-5 py-2 text-[9px] font-semibold uppercase tracking-[0.35em] text-acid transition-all duration-500 hover:border-acid hover:bg-acid hover:text-black hover:shadow-[0_0_24px_rgba(198,255,0,0.3)] xl:block"
         >
           Contact
         </button>
