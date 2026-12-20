@@ -295,7 +295,8 @@ export const achievements: Achievement[] = [
     title: "3rd place Worldwide - Xylem Global Student Innovation Challenge",
     desc: "High School Track, the Water Quality Challenge, the US$1,500 prize and the four-member team. It also gives the Xylem statistics: 3,006 registrations, 120+ countries and territories, 276 qualified projects, 28 mentors and 27 judges.",
     photos: ["images/achievements/xylem/cover.jpg"],
-    video: "videos/xylem/details.mp4",
+    video:
+      "https://media.githubusercontent.com/media/yousefiraqii/Portfolio/main/public/videos/xylem/details.mp4",
   },
 ];
 
