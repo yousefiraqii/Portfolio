@@ -120,6 +120,18 @@ export default function Achievements() {
                 </button>
               ))}
             </div>
+            {selected.video && (
+              <video
+                className="mt-5 aspect-video w-full border border-white/10 bg-ash"
+                controls
+                preload="metadata"
+                playsInline
+                aria-label={`${selected.title} video details`}
+              >
+                <source src={selected.video} type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            )}
             <p className="mt-6 border-t border-white/10 pt-5 text-sm font-light leading-[1.85] text-bone/90">
               {selected.desc}
             </p>
