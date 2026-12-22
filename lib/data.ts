@@ -413,8 +413,8 @@ export const sports: Sport[] = [
 
 export const stats = [
   { value: 7, label: "YEARS" },
-  { value: 7, label: "PROJECTS" },
-  { value: 11, label: "CERTIFICATES" },
+  { value: projects.length, label: "PROJECTS" },
+  { value: certificates.length, label: "CERTIFICATES" },
   { value: 37, label: "HOURS" },
 ];
 
