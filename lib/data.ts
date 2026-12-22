@@ -82,7 +82,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: 3,
-    title: "2nd Place 🥈 | Sustainability and Climate Change – Tech Innovation Challenge 2026",
+    title: "2nd Place | Sustainability and Climate Change – Tech Innovation Challenge 2026",
     issuer:
       "Arab Academy for Science, Technology and Maritime Transport (AASTMT) | Issued 2026",
     description:
@@ -162,6 +162,15 @@ export const certificates: Certificate[] = [
       'Participated in the 9th Cairo Water Week, held from 25–29 October 2026, under the patronage of President Abdel Fattah El-Sisi. Contributed to sessions and discussions addressing water sustainability, peace, and shared prosperity under the theme "Water as a Catalyst for Peace, Shared Prosperity, and a Sustainable Planet."',
     image: "images/certificates/certificate11/1.jpg",
     badge: "Water Treatment",
+  },
+  {
+    id: 12,
+    title: "Marketing Team Member — Certificate of Achievement",
+    issuer: "ISPC Physics | Certificate of Achievement",
+    description:
+      "Recognized as a Marketing Team Member for contributing to ISPC Physics marketing and branding.",
+    image: "images/certificates/certificate12/1.jpg",
+    badge: "Marketing & Branding",
   },
 ];
 
@@ -272,7 +281,7 @@ export const achievements: Achievement[] = [
     ],
   },
   {
-    title: "2nd Place 🥈 | Sustainability and Climate Change – Tech Innovation Challenge 2026",
+    title: "2nd Place | Sustainability and Climate Change – Tech Innovation Challenge 2026",
     desc: "Placed second in the Sustainability and Climate Change category with AquaPure at the 2026 Tech Innovation Challenge.",
     photos: [
       "images/achievements/achievements4/1.jpg",
